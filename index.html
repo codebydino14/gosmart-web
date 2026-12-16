@@ -59,7 +59,7 @@
     .nav-in{flex-wrap:wrap;gap:2px 10px;padding-block:8px}
     .brand{font-size:19px}
     .nav-links{order:3;width:100%;margin-left:0;justify-content:space-between;flex-wrap:nowrap}
-    .nav-links a{font-size:11.5px;padding:8px 6px;letter-spacing:.03em}
+    .nav-links a{font-size:11px;padding:8px 4px;letter-spacing:.01em}
     .nav-links a.cta{margin-left:auto;order:-1;position:absolute;top:8px;right:16px}
   }
 
@@ -310,6 +310,7 @@
   .contact-card + .contact-card{margin-top:16px}
   .contact-card .k{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
   .contact-card .big{display:block;margin-top:10px;font-family:var(--serif);font-size:clamp(26px,4vw,34px);color:var(--gold2);text-decoration:none;white-space:nowrap}
+  .contact-card .big.email{font-size:clamp(20px,4.4vw,28px);white-space:normal;overflow-wrap:anywhere}
   .contact-card p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
   .contact-card .btn{margin-top:18px}
   form.inquiry{display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(180deg,#141418,#101013)}
@@ -325,14 +326,45 @@
   .inquiry-out.show{display:block}
   .inquiry-out p{margin:0 0 12px;font-size:14.5px;color:#e9e2d0;white-space:pre-line}
   .inquiry-out .row{display:flex;flex-wrap:wrap;gap:10px}
+  form.inquiry .form-note{margin:0;font-size:13px;color:var(--faint);line-height:1.5}
 
   /* ---------- footer ---------- */
-  footer{border-top:1px solid var(--line);padding:30px 0 38px;color:var(--faint);font-size:13.5px}
-  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
-  .foot-in .brand{font-size:17px;color:var(--ink)}
-  .foot-links{display:flex;flex-wrap:wrap;gap:6px 20px}
-  .foot-links a{text-decoration:none;color:var(--muted);font-weight:600}
+  footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#0d0d10,#0a0a0c);color:var(--faint);font-size:13.5px}
+  .foot-main{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px 40px;
+    padding:44px 0 34px;align-items:start;
+  }
+  .foot-main .brand{font-size:20px;color:var(--ink)}
+  .foot-tag{margin:12px 0 0;color:var(--muted);font-size:14px;max-width:300px}
+  .foot-col h3{margin:4px 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .foot-links{display:flex;flex-direction:column;gap:4px}
+  .foot-links a{text-decoration:none;color:var(--muted);font-weight:600;padding:5px 0;width:fit-content}
   .foot-links a:hover{color:var(--gold2)}
+  .foot-phone{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;padding:5px 0}
+  .foot-phone:hover{color:#f0dcab}
+  .foot-email{display:flex;align-items:center;gap:9px;color:var(--gold2);font-weight:700;font-size:14.5px;text-decoration:none;padding:5px 0;overflow-wrap:anywhere}
+  .foot-email svg{flex:none}
+  .foot-email:hover{color:#f0dcab}
+  .socials{display:flex;gap:12px;margin-top:18px}
+  .socials a{
+    width:46px;height:46px;border-radius:50%;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--gold-dim);color:var(--gold2);
+    background:rgba(201,164,92,.06);
+    transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .socials a:hover{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1508;border-color:var(--gold)}
+  .socials a:active{transform:scale(.96)}
+  .socials svg{display:block}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding:18px 0 26px;
+    display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;
+  }
+  @media (max-width:760px){
+    .foot-main{grid-template-columns:1fr 1fr;gap:26px 24px;padding:36px 0 28px}
+    .foot-brand-col{grid-column:1 / -1}
+    .foot-tag{max-width:none}
+  }
 </style>
 </head>
 <body>
@@ -872,7 +904,7 @@
     <div class="wrap">
       <p class="kicker">Kontakt</p>
       <h1 class="page-title">Želite pametan dom<br />ili hotel?</h1>
-      <p class="sub">Nazovite nas, javite se na Instagramu ili pripremite upit — rado ćemo porazgovarati o vašem prostoru i onome što GoSmart može učiniti za njega.</p>
+      <p class="sub">Nazovite nas, pošaljite upit e-mailom ili se javite na Instagramu — rado ćemo porazgovarati o vašem prostoru i onome što GoSmart može učiniti za njega.</p>
 
       <div class="contact-grid">
         <div>
@@ -883,6 +915,15 @@
             <a class="btn btn-gold" href="tel:+385919347597">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
               Nazovite nas
+            </a>
+          </div>
+          <div class="contact-card">
+            <span class="k">E-mail</span>
+            <a class="big email" href="mailto:dinopetrinic5@gmail.com">dinopetrinic5@gmail.com</a>
+            <p>Pošaljite upit za pametan dom ili hotelske sobe — ili ispunite obrazac pokraj.</p>
+            <a class="btn btn-ghost" href="mailto:dinopetrinic5@gmail.com">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+              Pošaljite e-mail
             </a>
           </div>
           <div class="contact-card">
@@ -898,26 +939,32 @@
         </div>
 
         <form class="inquiry" id="inquiryForm">
-          <h3>Pripremite upit</h3>
+          <h3>Pošaljite upit e-mailom</h3>
           <label>Vaše ime
-            <input type="text" id="inqName" autocomplete="name" placeholder="Ime i prezime" />
+            <input type="text" id="inqName" autocomplete="name" placeholder="Ime i prezime" required />
           </label>
-          <label>Zanima me
+          <label>Vaš telefon
+            <input type="tel" id="inqPhone" autocomplete="tel" placeholder="+385 …" />
+          </label>
+          <label>Vrsta objekta
             <select id="inqType">
-              <option value="pametan dom">Pametan dom</option>
-              <option value="pametne hotelske sobe">Pametne hotelske sobe</option>
-              <option value="demo sustava">Demo sustava</option>
-              <option value="nešto drugo">Nešto drugo</option>
+              <option value="Dom">Dom — kuća ili apartman</option>
+              <option value="Hotel">Hotel — hotelske sobe</option>
+              <option value="Nešto drugo">Nešto drugo</option>
             </select>
           </label>
           <label>Poruka
-            <textarea id="inqMsg" placeholder="Ukratko opišite vaš prostor i što biste htjeli automatizirati…"></textarea>
+            <textarea id="inqMsg" placeholder="Ukratko opišite vaš prostor i što biste htjeli automatizirati…" required></textarea>
           </label>
-          <button type="submit" class="btn btn-gold" style="justify-content:center">Pripremi upit</button>
+          <button type="submit" class="btn btn-gold" style="justify-content:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+            Pošalji e-mailom
+          </button>
+          <p class="form-note">Klik otvara vašu e-mail aplikaciju s pripremljenim naslovom i tekstom upita — samo pritisnite „Pošalji". Radije razgovarate? <a href="tel:+385919347597" style="color:var(--gold2);font-weight:700;text-decoration:none;white-space:nowrap">Nazovite +385 91 934 7597</a>.</p>
           <div class="inquiry-out" id="inquiryOut" aria-live="polite">
             <p id="inquiryText"></p>
             <div class="row">
-              <a class="btn btn-gold" id="inquirySms" href="sms:+385919347597">Pošalji SMS-om</a>
+              <a class="btn btn-gold" id="inquiryMail" href="mailto:dinopetrinic5@gmail.com">Otvori e-mail ponovno</a>
               <button type="button" class="btn btn-ghost" id="inquiryCopy">Kopiraj upit</button>
             </div>
           </div>
@@ -929,17 +976,51 @@
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span class="brand">GO<b>SMART</b></span>
-    <nav class="foot-links" aria-label="Navigacija u podnožju">
-      <a href="#/">Početna</a>
-      <a href="#/o-nama">O nama</a>
-      <a href="#/isprobajte">Isprobajte sustav</a>
-      <a href="#/blog">Blog</a>
-      <a href="#/kontakt">Kontakt</a>
-    </nav>
-    <a href="tel:+385919347597" style="color:var(--gold2);font-weight:700;text-decoration:none;white-space:nowrap">+385 91 934 7597</a>
-    <span>Smart Living · Rijeka · © 2026 GoSmart</span>
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand-col">
+        <a class="brand" href="#/">GO<b>SMART</b></a>
+        <p class="foot-tag">Pametna automatizacija za domove i hotele — rasvjeta, temperatura, sjenila i sigurnost iz jedne aplikacije.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/gosmart.systems/" target="_blank" rel="noopener" aria-label="GoSmart na Instagramu — @gosmart.systems" title="Instagram · @gosmart.systems">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.05" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <!-- TODO: zamijeniti poveznicu na Dinov LinkedIn profil kad bude poznata; zasad vodi na njegovu LinkedIn objavu. -->
+          <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536818392154988544/" target="_blank" rel="noopener" aria-label="Dino Petrinić na LinkedInu" title="LinkedIn · Dino Petrinić">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.1h4.56V23H.22V8.1zm7.44 0h4.37v2.03h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H7.66V8.1z"/></svg>
+          </a>
+          <a href="https://github.com/codebydino14" target="_blank" rel="noopener" aria-label="GoSmart na GitHubu — codebydino14" title="GitHub · codebydino14">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="foot-col" aria-label="Navigacija u podnožju">
+        <h3>Stranice</h3>
+        <div class="foot-links">
+          <a href="#/">Početna</a>
+          <a href="#/o-nama">O nama</a>
+          <a href="#/isprobajte">Isprobajte sustav</a>
+          <a href="#/blog">Blog</a>
+          <a href="#/kontakt">Kontakt</a>
+        </div>
+      </nav>
+      <div class="foot-col">
+        <h3>Kontakt</h3>
+        <a class="foot-phone" href="tel:+385919347597">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          +385 91 934 7597
+        </a>
+        <a class="foot-email" href="mailto:dinopetrinic5@gmail.com">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+          <span>dinopetrinic5@<wbr />gmail.com</span>
+        </a>
+        <p class="foot-tag" style="margin-top:6px">RiHub · Startup inkubator Rijeka<br />Rijeka, Hrvatska</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 GoSmart · Smart Living</span>
+      <span>Live The Future.</span>
+    </div>
   </div>
 </footer>
 
@@ -1110,18 +1191,33 @@
   els.rngBlinds.addEventListener("input", function(){ manual(); state.blinds = +this.value; paintRange(this); render(); applyFilters(); });
   render(); syncSliders(); resetFilters();
 
-  /* ---------- kontakt upit ---------- */
+  /* ---------- kontakt upit (e-mail) ---------- */
+  var CONTACT_EMAIL = "dinopetrinic5@gmail.com";
   var form = $("inquiryForm");
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var name = $("inqName").value.trim();
+    var phone = $("inqPhone").value.trim();
     var type = $("inqType").value;
     var msg = $("inqMsg").value.trim();
-    var text = "Pozdrav, ovdje " + (name || "…") + ". Zanima me " + type + " (GoSmart)." +
-      (msg ? "\n" + msg : "");
+    var subject = "GoSmart upit — " + type.toLowerCase() + (name ? " (" + name + ")" : "");
+    var lines = [
+      "Pozdrav,",
+      "",
+      msg,
+      "",
+      "Ime: " + name,
+      "Telefon: " + (phone || "—"),
+      "Vrsta objekta: " + type
+    ];
+    var text = lines.join("\n");
+    var mailto = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(text);
     $("inquiryText").textContent = text;
-    $("inquirySms").href = "sms:+385919347597?&body=" + encodeURIComponent(text);
+    $("inquiryMail").href = mailto;
     $("inquiryOut").classList.add("show");
+    $("inquiryMail").click();
   });
   $("inquiryCopy").addEventListener("click", function(){
     var text = $("inquiryText").textContent;
